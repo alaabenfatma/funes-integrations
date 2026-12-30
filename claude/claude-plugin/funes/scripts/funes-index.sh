@@ -87,9 +87,12 @@ convert_stale() {
     done
 }
 
-# Date the file `$2` `QUIET` minutes back. jq does the arithmetic: `date` has no portable way to.
+# Date the file `$2` `QUIET` minutes before its own time. That time is the file system's, as a
+# transcript's is, and a network home's can run behind this machine's. jq does the arithmetic:
+# `date` has no portable way to.
 backdate() {
-    TZ=UTC0 touch -t "$("$1" -nr "now - $QUIET * 60 | strftime(\"%Y%m%d%H%M.%S\")")" "$2"
+    when=$(date -r "$2" +%s | "$1" -r ". - $QUIET * 60 | strftime(\"%Y%m%d%H%M.%S\")")
+    TZ=UTC0 touch -t "$when" "$2"
 }
 
 # Name funes, this agent and its version (when known) in funes's Hub requests: hf-hub appends

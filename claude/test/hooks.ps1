@@ -1,7 +1,7 @@
 # The per-turn hook converts the transcript its payload names, then every transcript changed since
 # the hook last ran and quiet for 5 minutes (the sessions whose own hook never fired), and a
-# boundary converts everything before it publishes. Drives the worker half against a fake Claude home, with a `funes` that only records
-# what it is asked, so the conversion alone is under test.
+# boundary converts everything before it publishes. Drives the worker half against a fake Claude
+# home, with a `funes` that only records what it is asked, so the conversion alone is under test.
 #
 #   powershell -NoProfile -ExecutionPolicy Bypass -File claude/test/hooks.ps1
 
